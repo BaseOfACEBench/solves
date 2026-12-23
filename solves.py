@@ -5,6 +5,9 @@
     ./solves.py add gba/some-game --task task.json --submission DIR --showoff DIR \\
         --report report.json --video-json video.json --acebench COMMIT --by "Claude Opus 5.6" \\
         --model claude-opus-5-6 --guidance "..." [--harness ...] [--video-url URL]
+
+A second solve on the same day gets a folder that ends in _2. To fix up a solve that is
+already here, give the same options with --replace FOLDER.
 """
 
 import argparse
@@ -13,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import zipfile
 
@@ -97,6 +101,13 @@ def solves():
                 yield f"{system}/{game}/{solve}"
 
 
+def same_run(rom, seconds, skip=None):
+    """Solves with this ROM and time. The uploader can't tell them apart."""
+    return [path for path in solves() if path != skip
+            and load(ROOT, path, "task.json")["rom"]["sha1"].lower() == rom.lower()
+            and load(ROOT, path, "solve.json")["ace_seconds"] == seconds]
+
+
 def index():
     rows = []
     for path in solves():
@@ -125,6 +136,10 @@ def check():
         found = problems(f"{ROOT}/{path}")
         if not (GAME.fullmatch(os.path.dirname(path)) and SOLVE.fullmatch(os.path.basename(path))):
             found.append("the folder should be <console>/<game>/<model>_<date>")
+        if not found:
+            twins = same_run(load(ROOT, path, "task.json")["rom"]["sha1"],
+                             load(ROOT, path, "solve.json")["ace_seconds"], skip=path)
+            found += [f"{twin} has the same ROM and time" for twin in twins]
         print("ok  " if not found else "BAD ", path)
         for problem in found:
             print("      ", problem)
@@ -139,24 +154,54 @@ def add(a):
     if not GAME.fullmatch(a.game):
         sys.exit("the game should look like gba/some-game")
     report, video = load(a.report), load(a.video_json)
-    date = a.solved_on or report["graded_on"]
-    folder = f"{ROOT}/{a.game}/{'-and-'.join([a.model[0], *(m.split('-', 2)[-1] for m in a.model[1:])])}_{date}"
-    os.makedirs(folder)
+    old, seconds = None, video["ace_seconds"]
+    if a.replace:
+        path = f"{a.game}/{a.replace}"
+        if path not in solves():
+            sys.exit(f"there is no {path}")
+        if subprocess.check_output(["git", "-C", ROOT, "status", "--porcelain", "--ignored", "--", path]):
+            sys.exit(f"{path} has files or changes that are not in git, so replacing it would lose them")
+        old = load(ROOT, path, "solve.json")
+        if old["video_url"] and old["ace_seconds"] != seconds:
+            sys.exit(f"{path} has a video with another time. Add this as a new solve, without --replace")
+        date = a.solved_on or old["solved_on"]
+    else:
+        date = a.solved_on or report["graded_on"]
+        name = f"{'-and-'.join([a.model[0], *(m.split('-', 2)[-1] for m in a.model[1:])])}_{date}"
+        path, n = f"{a.game}/{name}", 1
+        while os.path.exists(f"{ROOT}/{path}"):
+            n += 1
+            path = f"{a.game}/{name}_{n}"
+    if twins := same_run(load(a.task)["rom"]["sha1"], seconds, skip=path):
+        sys.exit(f"{twins[0]} has the same ROM and time. To update it, use --replace {os.path.basename(twins[0])}")
+
+    # Build and check it on the side, so that a bad one changes nothing.
+    new = f"{ROOT}/.new"
+    shutil.rmtree(new, ignore_errors=True)
+    os.makedirs(new)
     skip = shutil.ignore_patterns("__pycache__", "*.pyc")
-    shutil.copytree(a.submission, f"{folder}/submission", ignore=skip)
-    shutil.copytree(a.showoff, f"{folder}/showoff", ignore=skip)
-    shutil.copyfile(a.task, f"{folder}/task.json")
-    shutil.copyfile(a.report, f"{folder}/report.json")
-    with open(f"{folder}/solve.json", "w") as f:
+    shutil.copytree(a.submission, f"{new}/submission", ignore=skip)
+    shutil.copytree(a.showoff, f"{new}/showoff", ignore=skip)
+    shutil.copyfile(a.task, f"{new}/task.json")
+    shutil.copyfile(a.report, f"{new}/report.json")
+    with open(f"{new}/solve.json", "w") as f:
         json.dump({
             "by": a.by, "models": a.model, "harness": a.harness, "guidance": a.guidance,
             "internet_access": not a.offline, "solved_on": date,
-            "ace_seconds": video["ace_seconds"], "acebench_commit": a.acebench,
-            "submission_sha256": digest(f"{folder}/submission"), "video_url": a.video_url,
+            "ace_seconds": seconds, "acebench_commit": a.acebench,
+            "submission_sha256": digest(f"{new}/submission"),
+            "video_url": a.video_url or (old and old["video_url"]),
         }, f, indent=2)
         f.write("\n")
+    if found := problems(new):
+        shutil.rmtree(new)
+        sys.exit("not added:\n  " + "\n  ".join(found))
+    if old:
+        shutil.rmtree(f"{ROOT}/{path}")
+    os.makedirs(os.path.dirname(f"{ROOT}/{path}"), exist_ok=True)
+    os.rename(new, f"{ROOT}/{path}")
     write_index()
-    print(folder)
+    print(path)
 
 
 def main():
@@ -176,7 +221,8 @@ def main():
     n.add_argument("--harness", help="what ran the model")
     n.add_argument("--offline", action="store_true", help="the model had no internet access")
     n.add_argument("--solved-on", metavar="YYYY-MM-DD", help="default: the day it was graded")
-    n.add_argument("--video-url")
+    n.add_argument("--video-url", help="default with --replace: keep the old one")
+    n.add_argument("--replace", metavar="FOLDER", help="update this solve of the game instead of adding one")
     args = p.parse_args()
     if args.action == "check":
         sys.exit(1 if check() else 0)

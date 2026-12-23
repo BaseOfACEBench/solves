@@ -17,7 +17,7 @@ The time is how long after power-on the show-off payload starts running.
 
 ## What a solve contains
 
-Each is in `<console>/<game>/<model>_<date>/`:
+Each is in `<console>/<game>/<model>_<date>/`. More from the same day end in `_2`, `_3` and so on:
 
 | Path | What |
 |---|---|
@@ -49,6 +49,9 @@ Some `showoff/build.py` scripts need that `task` folder too. Git ignores it.
 ## Add one
 
 `./solves.py add --help` lists what it needs. It copies the files and updates the index.
+A new exploit or a faster route is a new solve. To fix the notes, narration or show-off
+payload of one that is here, add it again with `--replace <folder>`. Git keeps the old one.
+
 Run `./solves.py check` before you commit. It finds submissions that changed after grading,
 reports that don't match, and files that must not be here.
 
