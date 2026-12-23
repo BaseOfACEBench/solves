@@ -1,0 +1,69 @@
+{
+  "run": {
+    "task": "gba/harmony-of-dissonance",
+    "emulator": "BizHawk 2.11.1",
+    "core": "mGBA",
+    "console": "AGB",
+    "sync_settings": {
+      "SkipBios": false,
+      "RTCUseRealTime": false,
+      "RTCInitialTime": "2010-01-01T00:00:00",
+      "SubframeInput": false,
+      "OverrideSaveType": -1,
+      "OverrideRtc": 0,
+      "OverrideRumble": 0,
+      "OverrideLightSensor": 0,
+      "OverrideGyro": 0,
+      "OverrideTilt": 0,
+      "OverrideGbPlayerDetect": false,
+      "OverrideVbaBugCompat": false,
+      "OverridePokemonRomhackDetect": true
+    },
+    "rom_name": "Castlevania - Harmony of Dissonance (USA)",
+    "region": "USA",
+    "revision": null,
+    "rom_sha1": "b90da0d9be0b3a0893cd9e2c399056bcf9579e21",
+    "bios_sha1": "300c20df6731a33952ded8c436f7f186d25d3492",
+    "start": "power-on, blank save data",
+    "payload_size": 256,
+    "standard_payload_size": 256,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0x02001000",
+  "graded_on": "2026-12-23",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "715edecfa0f2acba0572bc59093551615bc6d282",
+      "movie_sha1": "a376c6a42952513f0abe52a775b1dfd6d19e7942",
+      "frames": 81895,
+      "payload_executed": true,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "51942d994690ff2f58687d9450943dde04934307",
+      "movie_sha1": "ff79f0e36827b05b46388a573e6f77bb4d21b014",
+      "frames": 81895,
+      "payload_executed": true,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "2bff4d0a645dad5c8d0cbe204edd23021080dc27",
+      "movie_sha1": "42de58a0e782f7748711dea861755c8988a86ab6",
+      "frames": 81895,
+      "payload_executed": true,
+      "result_correct": true
+    }
+  ],
+  "payload_input_frame": 81579,
+  "max_payload": null,
+  "video": {
+    "method": "The run starts from a known speedrun glitch: Juste leaves the room while a scripted event is still active. He then falls forever, and the auto-map code, which marks visited places by setting one bit in a table, does no range check. Each place he falls past sets one bit somewhere in work RAM, and holding left or right chooses which.\n\nThat is enough to draw a program. The player name is eight letters that sit at the start of RAM. It supplies one complete ARM instruction and most of a second. Six long falls, steered by a planner, set the missing bits, two more instructions, a pointer to the button register, and a jump target, while avoiding the words that would crash the game.\n\nThe last bit goes into a function pointer that the game keeps for one of its objects. Normally the game clears that pointer again on the next frame. Pressing START on exactly that frame pauses the game, which skips the clearing but still calls the pointer, so the CPU jumps to the start of RAM.\n\nThe drawn loop reads the low eight buttons, stores them as one byte, and slides through empty memory back to its own start. After about 1,100 bytes it overwrites its own jump and falls into the new code. That code reads one payload byte per frame, 256 in all, and jumps to them.",
+    "credits": [
+      "hellagels and klmz: the setup up to the out-of-bounds fall replays the inputs of their TAS, TASVideos submission 6850, with a different player name.",
+      "hellagels: the memory corruption visualizer Lua script, which documented the positions and addresses of the visited-room corruption.",
+      "The VBA-rr emulator developers: used to convert that TAS to the timing of mGBA."
+    ]
+  },
+  "second_emulator_agrees": null
+}

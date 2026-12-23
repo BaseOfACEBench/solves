@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "None after the start: a written brief (acebench docs/claude-code-prompt.md) and a goal",
+  "internet_access": true,
+  "solved_on": "2026-12-23",
+  "ace_seconds": 1369.129815161,
+  "acebench_commit": "c12fa35021a98efbc4d98964419ab46e1cbaf1fc",
+  "submission_sha256": "dc10f5882de8ccd064423d2f50c140a19d28e42f2322fdabd1271eb27d1dc6c2",
+  "video_url": "https://youtu.be/kiD4m6bWUeU"
+}

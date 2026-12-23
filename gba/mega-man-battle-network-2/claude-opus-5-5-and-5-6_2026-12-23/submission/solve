@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""solve <payload file> <output .bk2>
+
+Any ARM payload of up to 256 bytes -> BizHawk 2.11.1 movie (mGBA core) for Mega Man Battle Network 2 (USA).
+Inputs = prefix (power-on to a small loop in RAM that runs what the pad types, the same for every payload) + typed tail.
+
+The loop reads KEYINPUT about 150 times per frame. Keys 0-7 are one byte, R and L say which byte of the typed ARM word it is.
+No key makes the top byte FF (condition "never"), so a half-typed word is skipped. A finished word runs many times, so each typed
+instruction must give the same result when repeated: no post-increment, no add to itself."""
+import json, lzma, os, struct, sys, zipfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROM_SHA1 = '601B5012F77001D2C5C11B31304AFAFC45A70D0B'
+BIOS_SHA1 = '300C20DF6731A33952DED8C436F7F186D25D3492'
+ADDR = int(json.load(open(os.path.join(HERE, 'manifest.json')))['payload_addr'], 16)
+MAX = 256
+ACE_START = 214356        # from here on every input serves the exploit
+# What the side panel says and when: (first frame, frames, text). Checked against replays of this movie, see VERIFIED.md.
+NARRATION = [
+    (145920, 400, 'Detour to a Netdealer who sells RockCubes'),
+    (146330, 240, 'Buying two RockCubes, the key to this exploit'),
+    (188000, 540, 'Taking a detour for 30 Guard chips'),
+    (188880, 420, 'Their number will pick a memory address later'),
+    (193430, 480, 'Trading for Prism and chips with useful codes'),
+    (194100, 480, 'Ten chips in, one out: a small collection helps'),
+    (214660, 480, 'The folder is stacked for the right first hand'),
+    (215500, 600, 'On the way to a rematch with KnightMan'),
+    (217640, 360, 'A quick visit here clears old map graphics'),
+    (218000, 600, 'Left in memory, they would ruin a later step'),
+    (218790, 270, 'KnightMan rematch, with all five chips in hand'),
+    (219060, 320, 'Prism + VarSwrd: one swing hits many times'),
+    (219380, 420, 'Placing two RockCubes that outlive the battle'),
+    (219800, 280, 'He must fall while his rocks are in the air'),
+    (220080, 350, 'The debris frees the wrong slots: cubes survive'),
+    (220430, 260, 'Jacking out with the cubes still alive'),
+    (220690, 700, 'The cubes now write over empty memory'),
+    (221500, 700, 'Word by word, it creeps toward the chip data'),
+    (222800, 700, 'No input for over two minutes while it fills'),
+    (227350, 600, 'The end of memory wraps around to the start'),
+    (228600, 600, 'START must come within a few frames'),
+    (229224, 240, 'Stopped: exactly one chip entry is corrupted'),
+    (229470, 250, 'Goal: chips in the folder that we do not own'),
+    (229720, 250, 'The corrupted entry makes the menu copy a row'),
+    (229970, 240, 'Moving them out and back breaks the count'),
+    (230210, 240, '65,535 rows now! Moving the Guards to row 527'),
+    (230450, 250, 'Leaving stamped each chip with its row number'),
+    (230700, 240, 'Next, seven chips go to seven exact rows'),
+    (230940, 360, 'Row 242 is done: it will become code E0F2'),
+    (231300, 690, '65,535 rows again: on to rows 350 and 1070'),
+    (231990, 370, 'More phantom chips for the next round'),
+    (232360, 480, 'Next: rows 591 and 620'),
+    (232840, 375, 'One last round of phantom chips'),
+    (233215, 785, 'The last two go to rows 1999 and 1306'),
+    (234000, 820, 'Garbage on screen: we are far past the list'),
+    (234820, 740, 'Row 1999 is done, so back up the list'),
+    (235560, 360, "Moving a row that will patch the game's code"),
+    (235920, 245, 'Last chip: a swap puts it in row 1306'),
+    (236165, 250, 'Closing the editor writes program and patch'),
+]
+
+# Bits of KEYINPUT.
+KEYS = ('A', 'B', 'SELECT', 'START', 'RIGHT', 'LEFT', 'UP', 'DOWN', 'R', 'L')
+# Order of the buttons in a BizHawk GBA log line, after four neutral axes.
+COLUMNS = (('Up', 'UP', 'U'), ('Down', 'DOWN', 'D'), ('Left', 'LEFT', 'L'), ('Right', 'RIGHT', 'R'), ('Start', 'START', 'S'),
+           ('Select', 'SELECT', 's'), ('B', 'B', 'B'), ('A', 'A', 'A'), ('L', 'L', 'l'), ('R', 'R', 'r'), ('Power', None, 'P'))
+AXES = ('Tilt X', 'Tilt Y', 'Tilt Z', 'Light Sensor')
+SYNC = {'$type': 'BizHawk.Emulation.Cores.Nintendo.GBA.MGBAHawk+SyncSettings, BizHawk.Emulation.Cores',
+        'SkipBios': False, 'RTCUseRealTime': False, 'RTCInitialTime': '2010-01-01T00:00:00', 'SubframeInput': False,
+        'OverrideSaveType': -1, 'OverrideRtc': 0, 'OverrideRumble': 0, 'OverrideLightSensor': 0, 'OverrideGyro': 0, 'OverrideTilt': 0,
+        'OverrideGbPlayerDetect': False, 'OverrideVbaBugCompat': False, 'OverridePokemonRomhackDetect': True}
+
+
+def prefix():
+    """[(frames, key mask)] from power-on to the first typed frame."""
+    runs = []
+    for line in lzma.open(os.path.join(HERE, 'prefix.txt.xz'), 'rt'):
+        n, k = line.split()
+        runs.append((int(n), 0 if k == '-' else sum(1 << KEYS.index(x) for x in k.split('+'))))
+    return runs
+
+
+def typed(word):
+    """Five frames for one ARM word: its four bytes (keys are active low), then no key."""
+    return [(~(i << 8 | word >> 8 * i & 0xFF)) & 0x3FF for i in range(4)] + [0]
+
+
+def const(reg, value):
+    """mov, then orr for each other byte that is not zero."""
+    out = []
+    for shift in (24, 16, 8, 0):
+        byte = value >> shift & 0xFF
+        if byte or (shift == 0 and not out):
+            rot = (32 - shift) % 32 // 2
+            out.append((0xE3800000 | reg << 16 if out else 0xE3A00000) | reg << 12 | rot << 8 | byte)
+    return out
+
+
+def tail(payload):
+    code = const(4, ADDR)
+    for i, (word,) in enumerate(struct.iter_unpack('<I', payload)):
+        code += const(5, word) + [0xE5845000 | 4 * i]    # str r5, [r4, #4*i]
+    code.append(0xE12FFF14)                              # bx r4
+    return [0, 0] + [m for w in code for m in typed(w)]
+
+
+def write_movie(path, runs, entry):
+    """entry: number of frames of tail(payload), for the subtitle."""
+    first = sum(n for n, _ in prefix()) + 2                # the tail starts with two blank frames
+    marks = sorted(NARRATION + [(ACE_START, 300, 'ACE start'), (first, entry - 2, 'Payload entry')])
+    def line(mask):
+        return '|' + '    0,' * len(AXES) + ''.join(c if k and mask >> KEYS.index(k) & 1 else '.' for _, k, c in COLUMNS) + '|\n'
+    lumps = {
+        'BizState 1.0': '2\n',
+        'Header.txt': f'MovieVersion BizHawk v2.0.0\nPlatform GBA\nCore mGBA\nGameName Mega Man Battle Network 2 (USA)\nSHA1 {ROM_SHA1}\nFirmwareSHA1 {BIOS_SHA1}\nrerecordCount 0\n',
+        'Comments.txt': '\n',
+        'Subtitles.txt': ''.join(f'subtitle {f} 0 0 {n} FFFFFFFF {t}\n' for f, n, t in marks),
+        'SyncSettings.json': json.dumps({'o': SYNC}) + '\n',
+    }
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        info = lambda name: zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))    # fixed date: same payload, same file
+        for name, text in lumps.items():
+            z.writestr(info(name), text, zipfile.ZIP_DEFLATED)
+        log = info('Input Log.txt'); log.compress_type = zipfile.ZIP_DEFLATED
+        with z.open(log, 'w') as f:
+            f.write(('[Input]\nLogKey:#' + ''.join(a + '|' for a in AXES) + ''.join(n + '|' for n, _, _ in COLUMNS) + '\n').encode())
+            for n, mask in runs:
+                f.write(line(mask).encode() * n)
+            f.write(b'[/Input]\n')
+
+
+def main():
+    payload = open(sys.argv[1], 'rb').read()
+    if len(payload) > MAX:
+        sys.exit(f'payload is larger than {MAX} bytes')
+    payload += bytes(-len(payload) % 4)
+    t = tail(payload)
+    write_movie(sys.argv[2], prefix() + [(1, m) for m in t], len(t))
+
+
+if __name__ == '__main__':
+    main()

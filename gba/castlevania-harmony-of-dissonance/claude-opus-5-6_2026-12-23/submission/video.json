@@ -1,0 +1,8 @@
+{
+ "method": "The run starts from a known speedrun glitch: Juste leaves the room while a scripted event is still active. He then falls forever, and the auto-map code, which marks visited places by setting one bit in a table, does no range check. Each place he falls past sets one bit somewhere in work RAM, and holding left or right chooses which.\n\nThat is enough to draw a program. The player name is eight letters that sit at the start of RAM. It supplies one complete ARM instruction and most of a second. Six long falls, steered by a planner, set the missing bits, two more instructions, a pointer to the button register, and a jump target, while avoiding the words that would crash the game.\n\nThe last bit goes into a function pointer that the game keeps for one of its objects. Normally the game clears that pointer again on the next frame. Pressing START on exactly that frame pauses the game, which skips the clearing but still calls the pointer, so the CPU jumps to the start of RAM.\n\nThe drawn loop reads the low eight buttons, stores them as one byte, and slides through empty memory back to its own start. After about 1,100 bytes it overwrites its own jump and falls into the new code. That code reads one payload byte per frame, 256 in all, and jumps to them.",
+ "credits": [
+  "hellagels and klmz: the setup up to the out-of-bounds fall replays the inputs of their TAS, TASVideos submission 6850, with a different player name.",
+  "hellagels: the memory corruption visualizer Lua script, which documented the positions and addresses of the visited-room corruption.",
+  "The VBA-rr emulator developers: used to convert that TAS to the timing of mGBA."
+ ]
+}

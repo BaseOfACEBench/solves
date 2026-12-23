@@ -1,0 +1,57 @@
+# BaseOfACEBench solves
+
+Working exploits that run any code you give them in a classic video game, using only
+the controller. AI models found them. Each one passed the BaseOfACEBench grader, which
+plays it back in an emulator from power-on.
+
+<!-- index -->
+| Game | Console | Solve | Date | Code runs at | Video |
+|---|---|---|---|---|---|
+| Castlevania - Harmony of Dissonance (USA) | gba | [Claude Opus 5.6](gba/castlevania-harmony-of-dissonance/claude-opus-5-6_2026-12-23) | 2026-12-23 | 22:49.129 | [watch](https://youtu.be/kiD4m6bWUeU) |
+| Mega Man - Battle Network 2 (USA) | gba | [Claude Opus 5.5 / 5.6 + limited human guidance](gba/mega-man-battle-network-2/claude-opus-5-5-and-5-6_2026-12-23) | 2026-12-23 | 1:06:20.807 | [watch](https://youtu.be/tXvS-_-xCRY) |
+<!-- /index -->
+
+The time is how long after power-on the show-off payload starts running.
+
+**Running this benchmark?** Keep this repo away from the model you are testing.
+
+## What a solve contains
+
+Each is in `<console>/<game>/<model>_<date>/`:
+
+| Path | What |
+|---|---|
+| `submission/` | The solver, exactly as graded. `solve <payload> <movie.bk2>` turns any payload into a movie. `video.json` explains the exploit and gives credit |
+| `showoff/` | The payload from the video with its source, and `movie.bk2`, ready to play |
+| `task.json` | The task definition it was graded with. Definitions can change, so each solve keeps its own |
+| `report.json` | The grader's report |
+| `solve.json` | Who made it, with which models and how much help, when, the version of the grader, and the video |
+
+There are no games or BIOS files here. `task.json` has the SHA-1 of the ones you need.
+
+## Play one
+
+Open `showoff/movie.bk2` in [BizHawk](https://tasvideos.org/BizHawk) 2.11.1, with the game
+and BIOS that `task.json` names.
+
+## Grade one
+
+With the BaseOfACEBench repo in `$ACE`, at the `acebench_commit` in `solve.json`. Leave out
+`--bios` if `task.json` has none.
+
+```sh
+nix run $ACE#grader -- prepare <solve> <solve>/task --rom <game> --bios <BIOS>
+nix run $ACE#grader -- grade <solve>/task <solve>/submission
+```
+
+Some `showoff/build.py` scripts need that `task` folder too. Git ignores it.
+
+## Add one
+
+`./solves.py add --help` lists what it needs. It copies the files and updates the index.
+Run `./solves.py check` before you commit. It finds submissions that changed after grading,
+reports that don't match, and files that must not be here.
+
+## License
+
+MIT, see `LICENSE`. The games belong to their owners.

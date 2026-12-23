@@ -1,0 +1,13 @@
+__pycache__/
+*.gba
+*.gb
+*.gbc
+*.gen
+*.smd
+*.sav
+*.srm
+*.zip
+*.mp4
+bios.bin
+*bios*.bin
+/*/*/*/task/
