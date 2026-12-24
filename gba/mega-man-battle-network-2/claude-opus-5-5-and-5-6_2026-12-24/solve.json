@@ -1,0 +1,15 @@
+{
+  "by": "Claude Opus 5.5 / 5.6 + limited human guidance",
+  "models": [
+    "claude-opus-5-5",
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code",
+  "guidance": "Limited",
+  "internet_access": true,
+  "solved_on": "2026-12-24",
+  "ace_seconds": 3832.484276175,
+  "acebench_commit": "3e31b77016568b67108201a79dd48744a8619cee",
+  "submission_sha256": "e06c7e24a051a8777ada6994d1e70fd33bbdfaf6bd557fe6060561969e4a99d8",
+  "video_url": null
+}

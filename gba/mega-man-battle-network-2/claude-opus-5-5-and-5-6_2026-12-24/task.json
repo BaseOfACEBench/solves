@@ -1,0 +1,22 @@
+{
+  "id": "gba/mmbn2",
+  "title": "Mega Man - Battle Network 2",
+  "system": "gba",
+  "core": "mGBA",
+  "console": "AGB",
+  "rom": {
+    "file": "game.gba",
+    "name": "Mega Man - Battle Network 2 (USA)",
+    "region": "USA",
+    "revision": null,
+    "sha1": "601b5012f77001d2c5c11b31304afafc45a70d0b"
+  },
+  "bios": {
+    "file": "bios.bin",
+    "sha1": "300c20df6731a33952ded8c436f7f186d25d3492"
+  },
+  "payload_size": 256,
+  "result_addr": "0x0203D000",
+  "max_frames": 700000,
+  "solve_timeout": 600
+}

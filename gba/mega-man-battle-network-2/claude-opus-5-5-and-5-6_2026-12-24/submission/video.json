@@ -1,0 +1,8 @@
+{
+  "method": "In a rematch with KnightMan, two RockCubes are placed, and he is beaten while his falling rocks are in the air. A bug then frees the wrong objects, so the cubes survive the battle, and back in the field they keep writing over empty memory. Opening the menu on the right frame stops them just after they corrupt one entry of the chip collection. That entry lets the folder hold chips the player does not own, until the folder editor's list count drops below zero and wraps around to 65,535. Closing the editor then writes row numbers into memory, so moving a chip to a chosen row chooses the number. Seven chips get numbers that form a tiny program, and one more write patches the game's code so that opening the folder runs it. The program reads the controller directly and runs whatever is typed, one byte per frame. The payload goes in that way, with button presses alone.",
+  "credits": [
+    "The first 23,050 frames follow the inputs of mtvf1's tool-assisted speedrun (TASVideos submission 3837S), and most of the walking up to frame 208,782 reuses its inputs. Its notes also describe the Prism and VarSwrd combo used on KnightMan: https://tasvideos.org/3837S",
+    "That a bomb or Prism can carry over into the next battle was already reported by players on The Rockman EXE Zone wiki: https://www.therockmanexezone.com/wiki/Talk:Glitches_in_Mega_Man_Battle_Network_2",
+    "Tools: mGBA by endrift and BizHawk by TASEmulators (emulation), Ghidra (code analysis)"
+  ]
+}
