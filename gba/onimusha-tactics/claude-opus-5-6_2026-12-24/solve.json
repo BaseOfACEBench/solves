@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then a few short messages: put work in subagents, the frame limit is only a guideline, retry, and continue. No help with the exploit",
+  "internet_access": true,
+  "solved_on": "2026-12-24",
+  "ace_seconds": 4791.60115534,
+  "acebench_commit": "f2089bb5f5b5176f1478a5d2423cc2d60e1c772d",
+  "submission_sha256": "b748b168fe9ddca37b6df56a320e2d5bdf7c8db5ba60e5b0678700a1b76a0787",
+  "video_url": null
+}

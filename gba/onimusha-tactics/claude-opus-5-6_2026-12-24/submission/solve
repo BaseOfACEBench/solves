@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""solve <payload> <out.bk2>: recorded route + typed loader (both in route.xz, the same for every payload) + one payload byte per frame."""
+import sys,os,lzma,json,struct
+from acekit.bk2 import write_movie
+H=os.path.dirname(os.path.abspath(__file__)); I=json.load(open(H+'/route.json'))
+raw=lzma.open(H+'/route.xz').read(); route=list(struct.unpack('<%dH'%(len(raw)//2),raw)); assert len(route)==I['frames']
+p=open(sys.argv[1],'rb').read(); assert len(p)==256,'payload must be 256 bytes'
+# R held = this frame carries a byte: the low 8 KEYINPUT bits (0 = pressed) are the byte. R up = nothing is read.
+movie=route+[0x100|~b&0xff for b in p]+[0]*60
+T='/task/' if os.path.exists('/task/game.gba') else os.environ['TASK']+'/'
+n=len(route); subs=[(a,b,m) for a,b,m in I['subtitles']]+[(n,len(p),'Payload entry')]
+write_movie(sys.argv[2],movie,open(T+'game.gba','rb').read(),'AGB',open(T+'bios.bin','rb').read(),subtitles=subs)

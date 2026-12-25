@@ -1,0 +1,72 @@
+{
+  "run": {
+    "task": "gba/onimusha-tactics",
+    "emulator": "BizHawk 2.11.1",
+    "core": "mGBA",
+    "console": "AGB",
+    "sync_settings": {
+      "SkipBios": false,
+      "RTCUseRealTime": false,
+      "RTCInitialTime": "2010-01-01T00:00:00",
+      "SubframeInput": false,
+      "OverrideSaveType": -1,
+      "OverrideRtc": 0,
+      "OverrideRumble": 0,
+      "OverrideLightSensor": 0,
+      "OverrideGyro": 0,
+      "OverrideTilt": 0,
+      "OverrideGbPlayerDetect": false,
+      "OverrideVbaBugCompat": false,
+      "OverridePokemonRomhackDetect": true
+    },
+    "rom_name": "Onimusha Tactics (USA)",
+    "region": "USA",
+    "revision": null,
+    "rom_sha1": "83abee3aa535590f666d7e9a6971640d8a41aa9d",
+    "bios_sha1": "300c20df6731a33952ded8c436f7f186d25d3492",
+    "start": "power-on, blank save data",
+    "payload_size": 256,
+    "standard_payload_size": 256,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0x02000000",
+  "graded_on": "2026-12-25",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "2febdb824576b986251e7afd632fffc1a9ecc5e5",
+      "movie_sha1": "252527097cafbc135e52c58212b1c86a9b4c4cf9",
+      "frames": 286276,
+      "payload_executed": true,
+      "payload_seconds": 4791.601155698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "aeb0f9abd7b35489cb0a7f0b3186b16988233ba7",
+      "movie_sha1": "4e738126e60a78ff736d6b801749fc6b2c04a648",
+      "frames": 286276,
+      "payload_executed": true,
+      "payload_seconds": 4791.601155698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "82d4c4ccb445b0215834efff43e31cbbd4cf5ad4",
+      "movie_sha1": "94779b4556426417a40878c5e58ab5840bbd356e",
+      "frames": 286276,
+      "payload_executed": true,
+      "payload_seconds": 4791.601155698,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 4791.601155698,
+  "payload_input_frame": 286020,
+  "max_payload": null,
+  "video": {
+    "method": "Pressing Power during a save leaves part of the old save and part of the new one, split at an exact bit. The game accepts the mix when a simple byte sum matches, so repeated cuts can build chosen values. Cuts turn one hero's defense and intelligence into an ARM jump instruction, and one item into the out-of-range item 0x1F9. Other cuts put items in equipment slots of the wrong type. While the Equipment menu is open on such a slot, the game adds 1 per frame to an item count, so waiting sets 13 counts to chosen bytes. Using item 0x1F9 in stage 1 reads a function pointer from outside its table and sends the CPU into empty work RAM. It slides through empty memory and the sound driver's leftovers, reaches the jump instruction, and lands in the item counts. Those run as a tiny program that writes button presses into memory. It is used to type a 60-byte loader, which reads the payload at one byte per frame and jumps to it.",
+    "credits": [
+      "Exploit research, routing and inputs: Claude",
+      "No published TAS inputs or existing exploits for this game were used"
+    ]
+  },
+  "second_emulator_agrees": null
+}

@@ -1,0 +1,7 @@
+{
+ "method": "Pressing Power during a save leaves part of the old save and part of the new one, split at an exact bit. The game accepts the mix when a simple byte sum matches, so repeated cuts can build chosen values. Cuts turn one hero's defense and intelligence into an ARM jump instruction, and one item into the out-of-range item 0x1F9. Other cuts put items in equipment slots of the wrong type. While the Equipment menu is open on such a slot, the game adds 1 per frame to an item count, so waiting sets 13 counts to chosen bytes. Using item 0x1F9 in stage 1 reads a function pointer from outside its table and sends the CPU into empty work RAM. It slides through empty memory and the sound driver's leftovers, reaches the jump instruction, and lands in the item counts. Those run as a tiny program that writes button presses into memory. It is used to type a 60-byte loader, which reads the payload at one byte per frame and jumps to it.",
+ "credits": [
+  "Exploit research, routing and inputs: Claude",
+  "No published TAS inputs or existing exploits for this game were used"
+ ]
+}
