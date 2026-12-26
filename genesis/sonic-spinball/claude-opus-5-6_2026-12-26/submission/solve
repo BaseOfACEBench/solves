@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""solve <payload file> <output .bk2>
+prefix.xz holds the controller input from power-on until the loader waits for a payload (one byte per frame, Reset kept in a run list).
+From there the loader takes one raw byte per frame: A5, length (2 bytes), payload. It jumps to ff6000 when the last byte is in."""
+import json, lzma, os, sys
+from acekit.bk2 import write_movie, ACE_START, PAYLOAD_ENTRY
+here = os.path.dirname(os.path.abspath(__file__))
+payload = open(sys.argv[1], "rb").read()
+assert 0 < len(payload) <= 4096, "payload must have 1 to 4096 bytes"
+info = json.load(open(os.path.join(here, "info.json")))
+masks = list(lzma.open(os.path.join(here, "prefix.xz")).read())
+for first, count in info["reset_runs"]:
+    for f in range(first, first + count):
+        masks[f] |= 0x100
+start = len(masks)
+masks += [0xA5, len(payload) >> 8, len(payload) & 255] + list(payload)
+end = len(masks)
+masks += [0] * int(os.environ.get("TAIL_FRAMES", "240"))
+subs = [(s, n, ACE_START if t == "ACE start" else t) for s, n, t in info["subtitles"]]
+subs += [(start, end - start, PAYLOAD_ENTRY), (end, 240, "The payload is running")]
+rom = next(p for p in (os.environ.get("ROM", ""), "/task/game.gen") if p and os.path.exists(p))
+write_movie(sys.argv[2], masks, open(rom, "rb").read(), "MD1_US", subtitles=subs)

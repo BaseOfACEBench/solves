@@ -1,0 +1,86 @@
+{
+  "run": {
+    "task": "genesis/sonic-spinball",
+    "emulator": "BizHawk 2.11.1",
+    "core": "Genplus-gx",
+    "console": "MD1_US",
+    "sync_settings": {
+      "UseSixButton": false,
+      "ControlTypeLeft": 1,
+      "ControlTypeRight": 0,
+      "Region": 1,
+      "ForceVDP": 0,
+      "LoadBIOS": false,
+      "Overscan": 0,
+      "GGExtra": false,
+      "SMSFMSoundChip": 1,
+      "GenesisFMSoundChip": 0,
+      "Filter": 1,
+      "LowPassRange": 26214,
+      "LowFreq": 880,
+      "HighFreq": 5000,
+      "LowGain": 1.0,
+      "MidGain": 1.0,
+      "HighGain": 1.0,
+      "BackdropColor": 4294902015,
+      "SpritesAlwaysOnTop": false
+    },
+    "rom_name": "Sonic The Hedgehog Spinball (USA)",
+    "region": "USA",
+    "revision": null,
+    "rom_sha1": "24bf6342b98c09775089c9f39cfb2f6fbe7806f7",
+    "bios_sha1": null,
+    "start": "power-on, blank save data",
+    "payload_size": 256,
+    "standard_payload_size": 256,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0x00FF6000",
+  "graded_on": "2026-12-26",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "34accfaff2cd6e3d94a53bcf3da0b8c58035017c",
+      "movie_sha1": "807db77a1c763ed6f0efabc6e8f0f9bc11cad991",
+      "frames": 627012,
+      "payload_executed": true,
+      "payload_seconds": 10459.667972326,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "5d4eca46c8e8ab3748a4c9a22ff47921016723c9",
+      "movie_sha1": "383cf3ebdb4cc0082a91ad4afc3e277dcaf453a8",
+      "frames": 627012,
+      "payload_executed": true,
+      "payload_seconds": 10459.667972326,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "bca09804c4770bb2f24d89dfa5ee306d35c8629b",
+      "movie_sha1": "510591095335d2963f17b29ac0a2cc184e05bfce",
+      "frames": 627012,
+      "payload_executed": true,
+      "payload_seconds": 10459.667972326,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 10459.667972326,
+  "payload_input_frame": 626532,
+  "max_payload": {
+    "size": 4096,
+    "payload_sha1": "71c4c3f5101f3033aa02533d8760caa3f0d951cc",
+    "movie_sha1": "23a08774b8eff117ea4701229e0bc16e8cfce27f",
+    "frames": 630852,
+    "payload_executed": true,
+    "payload_seconds": 10523.750485606,
+    "result_correct": true
+  },
+  "video": {
+    "method": "The high score table is the program. Five games are played to exact scores: 129,509,500, 115,664,500, 54,929,500, 27,401,500 and 16,994,000. As bytes in memory those numbers are 68000 instructions that read the controller and store what they read. Reset does not erase the table.\n\nThen the bug. In level 2 a miscounted target counter fills the game's object list. Sonic then gets below the bottom of the map. The collision code does not check for that: it reads past its table and treats leftover graphics commands as level objects. Touching one of these fake objects overwrites the picture pointer of a live object. Touching a second one starts a multi-ball round.\n\nWhen multi-ball ends, the game redraws every object. The broken one claims to have thousands of pieces, and the list of pieces to draw has no size limit. It runs over the end of its buffer through memory until it replaces the pointer to a routine called on every video frame. The game then jumps to an address with no memory behind it, slides up to the start of RAM and runs what is there: the frame counters. Long pauses, one of them about 14 minutes, set those counters so that they are useful instructions. The last one jumps to the draw pointer, which at that moment points exactly at the high score table.\n\nThe scores read one controller byte per pass and build a small program. That builds a faster one, which takes a length and then the payload at one byte per frame, and jumps to it.\n\nThe inputs were found by computer search with an emulator. Everything before the payload is a fixed movie; only the payload bytes change.",
+    "credits": [
+      "Karl Stenerud: Musashi 68000 emulator, used in the search tools",
+      "TASVideos submission notes 3575S and 6034S: background on ordinary glitches in this game (no inputs used)"
+    ]
+  },
+  "second_emulator_agrees": null
+}

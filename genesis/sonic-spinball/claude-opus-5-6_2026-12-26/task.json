@@ -1,0 +1,18 @@
+{
+  "id": "genesis/sonic-spinball",
+  "title": "Sonic Spinball",
+  "system": "genesis",
+  "core": "Genplus-gx",
+  "console": "MD1_US",
+  "rom": {
+    "file": "game.gen",
+    "sha1": "24bf6342b98c09775089c9f39cfb2f6fbe7806f7",
+    "name": "Sonic The Hedgehog Spinball (USA)",
+    "region": "USA",
+    "revision": null
+  },
+  "bios": null,
+  "result_addr": "0xFFFA00",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}

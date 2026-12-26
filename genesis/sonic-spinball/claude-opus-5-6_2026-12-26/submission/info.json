@@ -1,0 +1,115 @@
+{
+ "reset_runs": [
+  [
+   150,
+   1
+  ],
+  [
+   22313,
+   14
+  ],
+  [
+   75097,
+   38
+  ],
+  [
+   124069,
+   38
+  ],
+  [
+   270197,
+   28
+  ],
+  [
+   499461,
+   84
+  ]
+ ],
+ "subtitles": [
+  [
+   20,
+   131,
+   "The high score table will become the program"
+  ],
+  [
+   151,
+   121,
+   "ACE start"
+  ],
+  [
+   272,
+   22055,
+   "Game 1 of 5: 16,994,000 points = code 4ED0"
+  ],
+  [
+   22327,
+   52808,
+   "Game 2 of 5: 27,401,500 points = code 1D1C"
+  ],
+  [
+   75135,
+   48972,
+   "Game 3 of 5: 54,929,500 points = code 285C"
+  ],
+  [
+   124107,
+   146118,
+   "Game 4 of 5: 115,664,500 points = code E674"
+  ],
+  [
+   270225,
+   229196,
+   "Game 5 of 5: 129,509,500 points = code 287C"
+  ],
+  [
+   499421,
+   275,
+   "Five scores done. Reset keeps them in memory"
+  ],
+  [
+   499696,
+   39075,
+   "One more game, back to level 2 for the bug"
+  ],
+  [
+   538771,
+   14700,
+   "Level 2: fall below the map to corrupt memory"
+  ],
+  [
+   553471,
+   5219,
+   "A map pointer in memory is now corrupted"
+  ],
+  [
+   558690,
+   1771,
+   "Multi-ball: its end redraws every object"
+  ],
+  [
+   560461,
+   51662,
+   "Long pause: a frame counter becomes an opcode"
+  ],
+  [
+   612123,
+   431,
+   "Multi-ball ends, the broken object gets drawn"
+  ],
+  [
+   612554,
+   11482,
+   "The high scores run and read the controller"
+  ],
+  [
+   624036,
+   2476,
+   "Stage 2 builds a faster controller reader"
+  ],
+  [
+   626512,
+   1,
+   "The loader is ready for any program"
+  ]
+ ]
+}
