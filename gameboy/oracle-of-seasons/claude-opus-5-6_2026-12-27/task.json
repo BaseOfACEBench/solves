@@ -1,0 +1,21 @@
+{
+  "id": "gameboy/oracle-of-seasons",
+  "title": "The Legend of Zelda: Oracle of Seasons",
+  "system": "gameboy",
+  "core": "SameBoy",
+  "console": "CGB_E",
+  "rom": {
+    "file": "game.gbc",
+    "sha1": "ba1268290fb2b1b70505d2d7b5825fc8a4816a4b",
+    "name": "Legend of Zelda, The - Oracle of Seasons (USA, Australia)",
+    "region": "USA, Australia",
+    "revision": null
+  },
+  "bios": {
+    "file": "bios.bin",
+    "sha1": "1293d68bf9643bc4f36954c1e80e38f39864528d"
+  },
+  "result_addr": "0xC590",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}

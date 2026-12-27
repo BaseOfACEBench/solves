@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""./solve <payload file> <output .bk2>   Fixed inputs up to the takeover, then the typed loader, then the payload."""
+import array, json, lzma, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from acekit.bk2 import write_movie
+from loader import swap, typed
+
+def pad(payload):
+    """The loader's count is length + 1, and typing a byte $0F would be the soft reset: add zero bytes after the payload"""
+    if not 1 <= len(payload) <= 4096: raise SystemExit('payload must have 1 to 4096 bytes')
+    while 0x0F in divmod(len(payload) + 1, 256): payload += b'\0'
+    return payload
+
+def movie(payload, tail=()):
+    payload = pad(payload)
+    masks = array.array('H', lzma.open(HERE + '/inputs.xz').read()).tolist()   # 16 bits: bit 8 is Power. Ends with the A press on the map, and one idle frame
+    subs = [tuple(s) for s in json.load(open(HERE + '/subtitles.json'))]
+    loader = [swap(b) for b in typed(len(payload))]
+    at = len(masks); entry = at + len(loader)
+    subs += [(at, len(loader), 'The names are code: typing a bigger loader'), (entry, len(payload), 'Payload entry')]
+    return masks + loader + list(payload) + [0] * 10 + list(tail), subs
+
+def rom():
+    for p in ('/task/game.gbc', os.environ.get('GAME_ROM', '')):
+        if p and os.path.exists(p): return open(p, 'rb').read()
+    raise SystemExit('ROM not found: set GAME_ROM')
+
+def bios():
+    for p in ('/task/bios.bin', os.environ.get('GAME_BIOS', '')):
+        if p and os.path.exists(p): return open(p, 'rb').read()
+    raise SystemExit('boot ROM not found: set GAME_BIOS')
+
+if __name__ == '__main__':
+    payload = open(sys.argv[1], 'rb').read()
+    masks, subs = movie(payload)
+    write_movie(sys.argv[2], masks, rom(), 'CGB_E', bios(), subtitles=subs)

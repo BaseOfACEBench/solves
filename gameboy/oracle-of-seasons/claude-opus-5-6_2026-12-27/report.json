@@ -1,0 +1,98 @@
+{
+  "run": {
+    "task": "gameboy/oracle-of-seasons",
+    "emulator": "BizHawk 2.11.1",
+    "core": "SameBoy",
+    "console": "CGB_E",
+    "sync_settings": {
+      "EnableBIOS": true,
+      "ConsoleMode": 517,
+      "UseRealTime": false,
+      "RTCDivisorOffset": 0,
+      "NoJoypadBounce": true
+    },
+    "rom_name": "Legend of Zelda, The - Oracle of Seasons (USA, Australia)",
+    "region": "USA, Australia",
+    "revision": null,
+    "rom_sha1": "ba1268290fb2b1b70505d2d7b5825fc8a4816a4b",
+    "bios_sha1": "1293d68bf9643bc4f36954c1e80e38f39864528d",
+    "start": "power-on, blank save data",
+    "payload_size": 64,
+    "standard_payload_size": 64,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0xD000",
+  "graded_on": "2026-12-27",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "1994f8396652cce3b301ab62cf8bac3b957d0d59",
+      "movie_sha1": "6e5fcf4b924b88296bb709b1d6bb5537a0de2f5c",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "e568295040ea73cd56752b859125e693d19127f0",
+      "movie_sha1": "5a4d21194bb550e3144c486ce7a45d3e4ec932e1",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "dfdf57319b5a90b42ec1c1fff5b564c16a0dd130",
+      "movie_sha1": "93a669f46edfe49236efe8d2fc1eaaac1b3b2055",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "a25a14008aea7c516718c15107483401d89afaec",
+      "movie_sha1": "56fd6f87551d865e42fdcfebf7c34fba51dbc3d2",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "d24504d18d7d751d49faa8f6a454bfff0baedb22",
+      "movie_sha1": "3ae185779d574f97e075b614fc83af386ee7cb14",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "262991086b17d24e2053795bfed23b4f936fe9a1",
+      "movie_sha1": "b0670e86479f160b3d3c6fab7cd3296ebeea389e",
+      "frames": 78184,
+      "payload_executed": true,
+      "payload_seconds": 1306.711877346,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 1306.711877346,
+  "payload_input_frame": 78120,
+  "max_payload": {
+    "size": 4096,
+    "payload_sha1": "dcca630c9ce556924de3731c5cb8328767a9a20b",
+    "movie_sha1": "ce79626cc456681b60ac47d29efdf810f905f45c",
+    "frames": 82216,
+    "payload_executed": true,
+    "payload_seconds": 1374.218469142,
+    "result_correct": true
+  },
+  "video": {
+    "method": "Link's and the child's names are entered through a game-transfer password, which accepts any byte value, so the ten name bytes are machine code. The password also starts a linked game. Pressing Power while the game saves leaves a file that is part old and part new; if the checksum still matches, the game accepts it. Such spliced saves move Link to places he should not be. Three files are built this way. The first leaves the map cursor on a Subrosia square that does not exist. The second holds the save bits of a visit to Holly's house. The third gets into dungeon 2, where collecting only certain rupees sets save bits that spell a jump to $C602, where the names are. Pressing Power during two file copies then joins the three files into one. Pressing A on the impossible map square reads past the end of a table and jumps into the save data in work RAM. The CPU slides over the mostly empty room flags, runs the rupee instruction, and lands in the names. The names read one byte per frame from the controller and type in a bigger loader, which reads the payload to $D000 and runs it.",
+    "credits": [
+      "SBD: save glitch by resetting during a save, and its checksum method (Oracle of Ages TAS, TASVideos 8301S)",
+      "Stewmath and contributors: the oracles-disasm disassembly, and research on the game's secrets",
+      "sockfolder, Drenn and others in the TASVideos Oracle thread: the related map-screen bug in Oracle of Ages",
+      "zeldahacking.net wiki: Oracle bug list"
+    ]
+  },
+  "second_emulator_agrees": null
+}

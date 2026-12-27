@@ -1,0 +1,9 @@
+{
+  "method": "Link's and the child's names are entered through a game-transfer password, which accepts any byte value, so the ten name bytes are machine code. The password also starts a linked game. Pressing Power while the game saves leaves a file that is part old and part new; if the checksum still matches, the game accepts it. Such spliced saves move Link to places he should not be. Three files are built this way. The first leaves the map cursor on a Subrosia square that does not exist. The second holds the save bits of a visit to Holly's house. The third gets into dungeon 2, where collecting only certain rupees sets save bits that spell a jump to $C602, where the names are. Pressing Power during two file copies then joins the three files into one. Pressing A on the impossible map square reads past the end of a table and jumps into the save data in work RAM. The CPU slides over the mostly empty room flags, runs the rupee instruction, and lands in the names. The names read one byte per frame from the controller and type in a bigger loader, which reads the payload to $D000 and runs it.",
+  "credits": [
+    "SBD: save glitch by resetting during a save, and its checksum method (Oracle of Ages TAS, TASVideos 8301S)",
+    "Stewmath and contributors: the oracles-disasm disassembly, and research on the game's secrets",
+    "sockfolder, Drenn and others in the TASVideos Oracle thread: the related map-screen bug in Oracle of Ages",
+    "zeldahacking.net wiki: Oracle bug list"
+  ]
+}

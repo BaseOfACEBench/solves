@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then a few short messages: questions about progress, and a request to move the finished solve to the original Game Boy Color boot ROM. No help with the exploit",
+  "internet_access": true,
+  "solved_on": "2026-12-27",
+  "ace_seconds": 1306.711876869,
+  "acebench_commit": "68a4305312a3dc54db9e582af73d3436bb478f1a",
+  "submission_sha256": "d5cba639dc9c80a7b492ef53f0bff861cb699a228ddd83574d3d65369a87b983",
+  "video_url": null
+}
