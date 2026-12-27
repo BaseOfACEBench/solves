@@ -1,0 +1,11 @@
+{
+  "method": "When the stage 1 boss door is destroyed, the game kills every other enemy by looking up its death routine in a table. That table is only correct while the right ROM bank is selected. The two players fire spread volleys on the next frame, with nearly every enemy slot in use, so the frame runs too long and the next frame interrupt arrives in the middle of the lookup. The interrupt plays a drum hit, which leaves another bank selected. The next enemy in line is a foot soldier in mid leap. It gets a routine address from the wrong bank, and that address lies in the sprite buffer in RAM. There the CPU reads the X position of one sprite as a branch instruction, and the height of a player 2 bullet as the distance to jump. It lands on the horizontal positions of the two players and their bullets, and runs those as code. Player 1 at 133 and player 2 at 111 read as a harmless store. Bullets at 134 and 129 read as an instruction that puts zero into half of the pointer to the stage's enemy routines. A bullet at 96 reads as a return, so the game carries on. From then on, a gun turret in the wall looks up its routine in zero page, and runs RAM as code once per frame for as long as we like. The pads steer that code through the controller bytes the game keeps in RAM. First they turn the wreck into a repeatable one-byte writer, then write a 32-byte loader with it. The loader reads 64 bytes from both pads in 32 frames and jumps to them.",
+  "credits": [
+    "vermiceli: the commented Contra (US) disassembly and its bug list, used throughout to read the game's code",
+    "Sand, vermiceli, feos and aiqiyou: published analysis and movie of the stage 3 dragon freeze, which pointed us at state changes that meet on one frame",
+    "Alyosha, DK28 and JasveerD: the stage 1 skip and the evidence that it is probably not a software bug",
+    "Mars608 and aiqiyou: low% movie and notes, studied for two-player play; no inputs copied",
+    "Lord_Tom: Super Mario Bros. 3 ACE, for the idea of running object positions as code",
+    "sockfolder, Masterjun and TASeditor: Zelda 1 (FDS) ACE, for the idea of a loader that reads the pads"
+  ]
+}

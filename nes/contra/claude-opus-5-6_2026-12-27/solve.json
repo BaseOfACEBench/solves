@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief and a goal, then a few short messages: continue, avoid one shell command, and questions about lag and about solving it more statically. A person asked for the show-off scene to end as a win and to roll the credits. No other help with the exploit",
+  "internet_access": true,
+  "solved_on": "2026-12-27",
+  "ace_seconds": 448.844132698,
+  "acebench_commit": "c3bf302d4733fd55f576dad847d2fe443a3dca2e",
+  "submission_sha256": "c17a6f1d2dce2cef8ea4a3c529fefbb39cb775e6660eb3202a84bda0df4df94c",
+  "video_url": null
+}

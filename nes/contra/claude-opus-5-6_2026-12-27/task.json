@@ -1,0 +1,12 @@
+{
+  "id": "nes/contra",
+  "title": "Contra",
+  "system": "nes",
+  "core": "quickerNES",
+  "console": "NES_US",
+  "rom": {"file": "game.nes", "sha1": "c9ea66bb7cb30ad5343f1721b1d4d3219859319b", "name": "Contra (USA)", "region": "USA", "revision": null},
+  "bios": null,
+  "result_addr": "0x07F0",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}

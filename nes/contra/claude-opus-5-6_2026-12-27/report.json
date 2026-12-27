@@ -1,0 +1,97 @@
+{
+  "run": {
+    "task": "nes/contra",
+    "emulator": "BizHawk 2.11.1",
+    "core": "quickerNES",
+    "console": "NES_US",
+    "sync_settings": {
+      "Port1": 1,
+      "Port2": 1
+    },
+    "rom_name": "Contra (USA)",
+    "region": "USA",
+    "revision": null,
+    "rom_sha1": "c9ea66bb7cb30ad5343f1721b1d4d3219859319b",
+    "bios_sha1": null,
+    "start": "power-on, blank save data",
+    "payload_size": 64,
+    "standard_payload_size": 64,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0x0760",
+  "graded_on": "2026-12-27",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "0c094e2e633d0299a843a53a0f908ef4e061729d",
+      "movie_sha1": "b07015772c506c5c8a5e517ea1915a85b5d0ead6",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "07bd9f592460089dfca38e2d0428d1d5b45e09c4",
+      "movie_sha1": "993f567943857acb7c0e970db05c17abb1d62cce",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "75f3f2871d18eebbf0812adf1eb65595e68b10b2",
+      "movie_sha1": "076b975c1dc4a34b7b699b0e0d3d93ba792495ce",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "cb366469a05d27a55de310a08c84177b76164655",
+      "movie_sha1": "52666aaa0a758569e9c71ba4e990824577528564",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "be2b6218bc9d2a65fabe5a2861da30cbfa8d03a5",
+      "movie_sha1": "615d556677fb7ba255be2fd2435772b11bec85bc",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "d3ebcf1a308416aa153ddbd850cf866f27766234",
+      "movie_sha1": "39098eb811e3f4fbcbfd343d1ce2e9f46e803e10",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "c96fa5fbbf81eef429e12ffaae7d1f4538a8d2a0",
+      "movie_sha1": "1b9ceed260c74e82b9a82af3840aa55ceef8a7f6",
+      "frames": 27005,
+      "payload_executed": true,
+      "payload_seconds": 448.844132698,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 448.844132698,
+  "payload_input_frame": 26943,
+  "max_payload": null,
+  "video": {
+    "method": "When the stage 1 boss door is destroyed, the game kills every other enemy by looking up its death routine in a table. That table is only correct while the right ROM bank is selected. The two players fire spread volleys on the next frame, with nearly every enemy slot in use, so the frame runs too long and the next frame interrupt arrives in the middle of the lookup. The interrupt plays a drum hit, which leaves another bank selected. The next enemy in line is a foot soldier in mid leap. It gets a routine address from the wrong bank, and that address lies in the sprite buffer in RAM. There the CPU reads the X position of one sprite as a branch instruction, and the height of a player 2 bullet as the distance to jump. It lands on the horizontal positions of the two players and their bullets, and runs those as code. Player 1 at 133 and player 2 at 111 read as a harmless store. Bullets at 134 and 129 read as an instruction that puts zero into half of the pointer to the stage's enemy routines. A bullet at 96 reads as a return, so the game carries on. From then on, a gun turret in the wall looks up its routine in zero page, and runs RAM as code once per frame for as long as we like. The pads steer that code through the controller bytes the game keeps in RAM. First they turn the wreck into a repeatable one-byte writer, then write a 32-byte loader with it. The loader reads 64 bytes from both pads in 32 frames and jumps to them.",
+    "credits": [
+      "vermiceli: the commented Contra (US) disassembly and its bug list, used throughout to read the game's code",
+      "Sand, vermiceli, feos and aiqiyou: published analysis and movie of the stage 3 dragon freeze, which pointed us at state changes that meet on one frame",
+      "Alyosha, DK28 and JasveerD: the stage 1 skip and the evidence that it is probably not a software bug",
+      "Mars608 and aiqiyou: low% movie and notes, studied for two-player play; no inputs copied",
+      "Lord_Tom: Super Mario Bros. 3 ACE, for the idea of running object positions as code",
+      "sockfolder, Masterjun and TASeditor: Zelda 1 (FDS) ACE, for the idea of a loader that reads the pads"
+    ]
+  },
+  "second_emulator_agrees": false
+}

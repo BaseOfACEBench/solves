@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""solve PAYLOAD OUT.bk2: a fixed route from power-on to a loader, then the payload on the two pads, 2 bytes per frame."""
+import json, os, sys
+from acekit.bk2 import write_movie
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+rev = lambda b: int(f'{b:08b}'[::-1], 2)          # the game keeps pad bytes with A in bit 7
+
+def payload_masks(p):
+    """The loader stores pad 1 at $0760+n and pad 2 at $0780+n, for n = 31 down to 0."""
+    assert len(p) <= 64, 'the payload must have at most 64 bytes'
+    p = p.ljust(64, b'\0')
+    return [rev(p[i]) | rev(p[32 + i]) << 8 for i in range(31, -1, -1)]
+
+if __name__ == '__main__':
+    r = json.load(open(os.path.join(HERE, 'route.json')))
+    payload = open(sys.argv[1], 'rb').read()
+    rom = open(os.environ.get('ROM', '/task/game.nes'), 'rb').read()
+    pre = r['movie'] + r['tail']
+    subs = [tuple(s) for s in r['subtitles']] + [(len(pre), 32, 'Payload entry')]
+    write_movie(sys.argv[2], pre + payload_masks(payload) + [0] * 30, rom, 'NES_US', subtitles=subs)
