@@ -24,6 +24,7 @@ _beats = [(0, "Our code restarts the game at Holly's house"),
           (_s('0a'), "General Onox clears the walkway"),
           (_s('5c'), "The seasons have been cast into chaos"),
           (_s('0a', 1), "General Onox clears the walkway"),
-          (_s('5c', -1), "The seasons have been cast into chaos")]
+          (_s('5c', 4), "The seasons have been cast into chaos"),
+          (_s('2a'), "The credits roll")]
 # (first frame counted from the first payload byte, frames, message); add the frame of the first payload byte
 SUBTITLES = [(_n + f, (_beats[i+1][0] if i + 1 < len(_beats) else END) - f, m) for i, (f, m) in enumerate(_beats)]

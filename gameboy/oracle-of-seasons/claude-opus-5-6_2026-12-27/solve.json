@@ -4,7 +4,7 @@
     "claude-opus-5-6"
   ],
   "harness": "Claude Code 2.1.355",
-  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then a few short messages: questions about progress, and a request to move the finished solve to the original Game Boy Color boot ROM. No help with the exploit",
+  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then a few short messages: questions about progress, a request to move the finished solve to the original Game Boy Color boot ROM, and a request to roll the credits after the show-off scene. No help with the exploit",
   "internet_access": true,
   "solved_on": "2026-12-27",
   "ace_seconds": 1306.711876869,

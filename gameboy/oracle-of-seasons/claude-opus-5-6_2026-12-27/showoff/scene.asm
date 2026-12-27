@@ -651,9 +651,47 @@ director:
     call land
     pose 0
     shovelAt 6, 18, 0
-.hold
-    call tick
-    jr .hold
+    wait 200                    ; a long look at the snow
+    ld a, 3
+    call fadeoutToBlackWithDelay
+    call waitFade
+    xor a                       ; ... and the game's own credits, as if nothing had happened
+    ld [onox], a
+    ld [holly], a
+    call bank1
+    call disableLcd
+    call clearEnemies
+    call clearParts
+    call clearItems
+    call clearDynamicInteractions
+    call clearOam
+    call clearScreenVariablesAndWramBank1
+    call hideStatusBar
+    ld a, $3c                   ; the picture with the title that the credits start on
+    call loadGfxHeader
+    ld a, 4
+    call loadGfxRegisterStateIndex
+    ld hl, $cbb3
+    ld b, $10
+    call clearMemory
+    ld a, 60
+    ld [$cbb3], a
+    xor a
+    ldh [hCameraY], a
+    ldh [hCameraY+2], a
+    ld a, $0a                   ; CUTSCENE_S_CREDITS
+    ld [$c2ef], a
+.credits                        ; the game's main loop, without our puppets
+    ld hl, wPlaytimeCounter
+    inc [hl]
+    ld a, [hl]
+    ld [wFrameCounter], a
+    call bank1
+    call runGameLogic
+    call drawAllSprites
+    call checkReloadStatusBarGraphics
+    call resumeThreadNextFrame
+    jr .credits
 
 digs:
     db $50, $50, $56
