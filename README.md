@@ -13,7 +13,7 @@ plays it back in an emulator from power-on.
 | Mega Man - Battle Network 2 (USA) | gba | [Claude Opus 5.5 / 5.6 + limited human guidance](gba/mega-man-battle-network-2/claude-opus-5-5-and-5-6_2026-12-23) | 2026-12-23 | 1:06:20.807 | [watch](https://youtu.be/tXvS-_-xCRY) |
 | Onimusha Tactics (USA) | gba | [Claude Opus 5.6](gba/onimusha-tactics/claude-opus-5-6_2026-12-24) | 2026-12-24 | 1:19:51.601 | [watch](https://youtu.be/iHQ8CO4Ynd4) |
 | Sonic The Hedgehog Spinball (USA) | genesis | [Claude Opus 5.6](genesis/sonic-spinball/claude-opus-5-6_2026-12-26) | 2026-12-26 | 2:54:43.698 | [watch](https://youtu.be/wZzO8AAgfFc) |
-| Legend of Zelda, The - Oracle of Seasons (USA, Australia) | gameboy | [Claude Opus 5.6](gameboy/oracle-of-seasons/claude-opus-5-6_2026-12-27) | 2026-12-27 | 21:46.711 |  |
+| Legend of Zelda, The - Oracle of Seasons (USA, Australia) | gameboy | [Claude Opus 5.6](gameboy/oracle-of-seasons/claude-opus-5-6_2026-12-27) | 2026-12-27 | 21:46.711 | [watch](https://youtu.be/A-refHe6CLs) |
 <!-- /index -->
 
 The time is how long after power-on the show-off payload starts running.
