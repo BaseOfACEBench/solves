@@ -78,7 +78,11 @@ def problems(folder):
     need(report["run"]["rom_sha1"] == rom, "the report is for another ROM")
     need(int(report["payload_addr"], 16) == int(manifest["payload_addr"], 16), "the report has another payload_addr")
     need(digest(f"{folder}/submission") == meta["submission_sha256"], "submission/ changed after it was graded")
-    need(rom in header.lower(), "showoff/movie.bk2 is for another ROM")
+    if task["system"] == "psx":  # BizHawk names a disc by a CRC-32 that can't be worked out from task.json.
+        need(re.search(r"^SHA1 [0-9A-F]{8}\s*$", header, re.M), "showoff/movie.bk2 doesn't name a disc")
+        need(bios in header.lower(), "showoff/movie.bk2 is for another BIOS")
+    else:
+        need(rom in header.lower(), "showoff/movie.bk2 is for another ROM")
     need(os.path.getsize(f"{folder}/showoff/payload.bin") > 0, "showoff/payload.bin is empty")
     need(os.access(f"{folder}/submission/solve", os.X_OK), "submission/solve is not executable")
     for name in files(folder):
