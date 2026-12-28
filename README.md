@@ -15,6 +15,7 @@ plays it back in an emulator from power-on.
 | Onimusha Tactics (USA) | gba | [Claude Opus 5.6](gba/onimusha-tactics/claude-opus-5-6_2026-12-24) | 2026-12-24 | 1:19:51.601 | [watch](https://youtu.be/iHQ8CO4Ynd4) |
 | Sonic The Hedgehog Spinball (USA) | genesis | [Claude Opus 5.6](genesis/sonic-spinball/claude-opus-5-6_2026-12-26) | 2026-12-26 | 2:54:43.698 | [watch](https://youtu.be/wZzO8AAgfFc) |
 | Legend of Zelda, The - Oracle of Seasons (USA, Australia) | gameboy | [Claude Opus 5.6](gameboy/oracle-of-seasons/claude-opus-5-6_2026-12-27) | 2026-12-27 | 21:46.711 | [watch](https://youtu.be/nCHX9a7U0sw) |
+| Tony Hawk's Pro Skater (USA) | psx | [Claude Opus 5.6 / 4.8](psx/tony-hawks-pro-skater/claude-opus-5-6-and-4-8_2026-12-28) | 2026-12-28 | 2:22.444 |  |
 <!-- /index -->
 
 The time is how long after power-on the show-off payload starts running.

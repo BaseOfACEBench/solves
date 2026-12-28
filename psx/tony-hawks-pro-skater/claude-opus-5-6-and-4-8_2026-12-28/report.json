@@ -1,0 +1,73 @@
+{
+  "run": {
+    "task": "psx/tony-hawks-pro-skater",
+    "emulator": "BizHawk 2.11.1",
+    "core": "Nymashock",
+    "console": "PSX_US",
+    "sync_settings": {
+      "MednafenValues": {},
+      "PortDevices": {}
+    },
+    "rom_name": "Tony Hawk's Pro Skater (USA)",
+    "region": "USA",
+    "revision": null,
+    "rom_sha1": "46e918f978afcc055495ebc554d25bd6c7ae86c3",
+    "bios_sha1": "0555c6fae8906f3f09baf5988f00e55f88e9f30b",
+    "start": "power-on, blank save data",
+    "payload_size": 256,
+    "standard_payload_size": 256,
+    "payload_size_reason": null,
+    "rom_files_sha1": [
+      "84fb50ddf68ced4ad8549b51a6dbfdb96650f266"
+    ]
+  },
+  "payload_addr": "0x8000C000",
+  "graded_on": "2026-12-28",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "1ef5813d2aeab1e4b7ba2482333b276abc370a01",
+      "movie_sha1": "cf443fdb45dbd79701772390013f835a6fbe0042",
+      "frames": 8126,
+      "payload_executed": true,
+      "payload_seconds": 131.763954435,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "9f34270d7c6ddd754a671a793205e3855ddaa7e6",
+      "movie_sha1": "03acb4ea93ea964c6465b7225aebda6d3e4a9ecd",
+      "frames": 8126,
+      "payload_executed": true,
+      "payload_seconds": 131.763954435,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "163d10d793c8261c75ee0523da71c826e5c2e4c0",
+      "movie_sha1": "3ef8cf4b57ea9602accf42f9de47d386cce98965",
+      "frames": 8126,
+      "payload_executed": true,
+      "payload_seconds": 131.763954435,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 131.763954435,
+  "payload_input_frame": 7841,
+  "max_payload": {
+    "size": 4096,
+    "payload_sha1": "2984f188c7ef8e1bd12b383ad9ae048f3d3ce6a6",
+    "movie_sha1": "2886ce5768c881bc1999c9be127ddc9bfea84621",
+    "frames": 8768,
+    "payload_executed": true,
+    "payload_seconds": 142.495066491,
+    "result_correct": true
+  },
+  "video": {
+    "method": "Ending a run with a new tape creates tape objects for the 'You got a tape!' screen and keeps pointers to them. Holding Start+Select there soft-resets the game: memory is rebuilt, but the old pointers stay. In the Warehouse, smashed crates leave a gap, and the run ends in the few frames when the gap has the right address, so the tape object is created there. In the School, a retry moves the skater object so that it overlaps the old tape. The next tape screen reuses the old pointer, sees that it is set, and makes no new tape. Pressing X deletes the 'tape'. To find the delete function, the game reads a pointer that is now a copy of the skater's z coordinate. Standing at exactly z = 219.845703125 makes that number 0x0DBD88, the address where the game's own pointer to the controller buffer plays the part of the function pointer. The CPU then runs the controller data itself: buttons and sticks are two instructions, and the sticks make them a loop. The buffer changes every frame, so each frame runs a new instruction. These build a small loader, which reads the payload at 6 bytes per frame, clears the instruction cache and jumps to it.",
+    "credits": [
+      "LANCommander and contributors: the THPS and TonyWasAProSkater decompilation projects, whose names, structures and source made it possible to find the bug.",
+      "The bug, the exploit, the loader and all inputs were found and made for this run with Claude Opus 5.6.",
+      "Neversoft, for the game and its original credits. BizHawk and Mednafen, for the emulator."
+    ]
+  },
+  "second_emulator_agrees": null
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+import sys, os, json
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from movie import build
+payload = open(sys.argv[1], "rb").read()
+build(sys.argv[2], payload, int(json.load(open(os.path.join(HERE, "manifest.json")))["payload_addr"], 16))

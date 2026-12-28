@@ -1,0 +1,8 @@
+{
+  "method": "Ending a run with a new tape creates tape objects for the 'You got a tape!' screen and keeps pointers to them. Holding Start+Select there soft-resets the game: memory is rebuilt, but the old pointers stay. In the Warehouse, smashed crates leave a gap, and the run ends in the few frames when the gap has the right address, so the tape object is created there. In the School, a retry moves the skater object so that it overlaps the old tape. The next tape screen reuses the old pointer, sees that it is set, and makes no new tape. Pressing X deletes the 'tape'. To find the delete function, the game reads a pointer that is now a copy of the skater's z coordinate. Standing at exactly z = 219.845703125 makes that number 0x0DBD88, the address where the game's own pointer to the controller buffer plays the part of the function pointer. The CPU then runs the controller data itself: buttons and sticks are two instructions, and the sticks make them a loop. The buffer changes every frame, so each frame runs a new instruction. These build a small loader, which reads the payload at 6 bytes per frame, clears the instruction cache and jumps to it.",
+  "credits": [
+    "LANCommander and contributors: the THPS and TonyWasAProSkater decompilation projects, whose names, structures and source made it possible to find the bug.",
+    "The bug, the exploit, the loader and all inputs were found and made for this run with Claude Opus 5.6.",
+    "Neversoft, for the game and its original credits. BizHawk and Mednafen, for the emulator."
+  ]
+}

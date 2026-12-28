@@ -1,0 +1,19 @@
+{
+  "id": "psx/tony-hawks-pro-skater",
+  "title": "Tony Hawk's Pro Skater",
+  "system": "psx",
+  "core": "Nymashock",
+  "console": "PSX_US",
+  "rom": {
+    "file": "Tony Hawk's Pro Skater (USA).cue",
+    "sha1": "46e918f978afcc055495ebc554d25bd6c7ae86c3",
+    "name": "Tony Hawk's Pro Skater (USA)",
+    "region": "USA",
+    "revision": null,
+    "files": [{"file": "Tony Hawk's Pro Skater (USA).bin", "sha1": "84fb50ddf68ced4ad8549b51a6dbfdb96650f266"}]
+  },
+  "bios": {"file": "bios.bin", "sha1": "0555c6fae8906f3f09baf5988f00e55f88e9f30b"},
+  "result_addr": "0x8000F000",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}

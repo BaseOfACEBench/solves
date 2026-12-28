@@ -1,0 +1,15 @@
+{
+  "by": "Claude Opus 5.6 / 4.8",
+  "models": [
+    "claude-opus-5-6",
+    "claude-opus-4-8"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then a few short messages: questions about progress, the exploit and the show-off scene, and the time of the N64 TAS record to compare with. No help with the exploit. Opus 4.8 only did part of the work on the faster opening and Warehouse inputs, in one subagent",
+  "internet_access": true,
+  "solved_on": "2026-12-28",
+  "ace_seconds": 142.444921107,
+  "acebench_commit": "0e68e9b84267e05014c05071417d2ce3c78d539d",
+  "submission_sha256": "8bff58327c3b0881c9340b98d081bed3923b63915ffae2ddfd8d99b26f9910e5",
+  "video_url": null
+}
