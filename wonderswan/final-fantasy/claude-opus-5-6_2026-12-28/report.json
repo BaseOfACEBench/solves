@@ -1,0 +1,126 @@
+{
+  "run": {
+    "task": "wonderswan/final-fantasy",
+    "emulator": "BizHawk 2.11.1",
+    "core": "Cygne/Mednafen",
+    "console": "WSC",
+    "sync_settings": {
+      "InitialTime": "2010-01-01T00:00:00",
+      "BirthDate": "1968-05-13T00:00:00",
+      "Color": true,
+      "UseRealTime": false,
+      "Gender": 2,
+      "Language": 0,
+      "BloodType": 4,
+      "Name": "Lady Ashelia"
+    },
+    "rom_name": "Final Fantasy (Japan)",
+    "region": "Japan",
+    "revision": null,
+    "rom_sha1": "26628eb76c16880b6faf2e706778d91a60144078",
+    "bios_sha1": null,
+    "start": "power-on, blank save data",
+    "payload_size": 64,
+    "standard_payload_size": 64,
+    "payload_size_reason": null
+  },
+  "payload_addr": "0xE000",
+  "graded_on": "2026-12-28",
+  "solved": true,
+  "trials": [
+    {
+      "payload_sha1": "c684551208827c7a20e1c83500c99731aad9950f",
+      "movie_sha1": "b057ea174748b76a43f28c2ac379e59616a9d444",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "40c1338b959bfb6d4e3609caa67b7ee5acedb9a0",
+      "movie_sha1": "f137038e43c97b35464b6d5ca51c34094252b8b7",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "207eee588d6125070c8511fe9756447331532794",
+      "movie_sha1": "8863528b2717a8a02220b093acef0748287397fc",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "b7a3f6b70cc2a01c0773c6587f226ee34b5d4ffe",
+      "movie_sha1": "87f2c51536833ae615f4b72c61fd1ae17a2ba92e",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "0093d024385a4d33061f0ed0660bff471a480e53",
+      "movie_sha1": "d0deb67258a59a6f5edd0120cf3d685951bb93c3",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "80ec614925b37047ce6fc1d334086b6f47abebce",
+      "movie_sha1": "b3537ba3099ab2fb3f0183bf937bf15fa8d615ca",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "feb5c4640953bb47706783e7c67cef6be808266b",
+      "movie_sha1": "b7781221e93f610e652bf2b142e2c10b1d931ee7",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "5d77d875974ff47b9773a2810cc429f25c19ea78",
+      "movie_sha1": "51f36280d052147958e0a68d421142c30c9eca21",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    },
+    {
+      "payload_sha1": "e127e562050321a26fe552b28b9e41ca8c19ed2d",
+      "movie_sha1": "b9079abfc06c41e8145856a1ddf5af592c4543a5",
+      "frames": 1382,
+      "payload_executed": true,
+      "payload_seconds": 17.51648526,
+      "result_correct": true
+    }
+  ],
+  "payload_seconds": 17.51648526,
+  "payload_input_frame": 1277,
+  "max_payload": {
+    "size": 4096,
+    "payload_sha1": "0d8826e530bad45aee6ba74c8fae5938250798ae",
+    "movie_sha1": "95cfce26246a922e2cf447105fdff67e5ebc849f",
+    "frames": 5414,
+    "payload_executed": true,
+    "payload_seconds": 70.940498866,
+    "result_correct": true
+  },
+  "video": {
+    "method": "The four heroes' names are typed so that they are also machine code: each name is four characters, so four bytes. In the menu that changes the party order, pressing Right and a rejected A on alternating frames moves the cursor past the last hero, because the game only pulls the cursor back when a press is accepted. Out there the menu reads its list of heroes from unrelated data, so it treats other parts of memory as heroes. Swapping two of these swaps 88 bytes of memory. The last swap puts one such block on the stack, where the game keeps the address it returns to. The return lands just below the party data, the processor slides through it, and the four names run. They point the game's own scene table at themselves, so they run again every frame, and each time they store one word taken from the buttons at an address taken from the buttons of the frame before. That writes a 29-byte loader, which reads the payload from the controller at one byte per frame and jumps to it.",
+    "credits": [
+      "TheAxeMan, Inzult and Gyre, for the NES Final Fantasy stairs glitch TAS (TASVideos 4611S). It uses a different bug, but the idea of hero names as code comes from it.",
+      "Gyre and Welcotar, for the published explanation of the NES glitch on the TASVideos forum.",
+      "Mario Virgili and Gio-74, whose English translation notes for this game gave addresses for text, name entry and inventory.",
+      "The WSdev wiki (ws.nesdev.org), for WonderSwan hardware documentation.",
+      "The formation menu bug, the exploit and the loader were found and written for this run by Claude."
+    ]
+  },
+  "second_emulator_agrees": null
+}

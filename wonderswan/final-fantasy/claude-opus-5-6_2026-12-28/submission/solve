@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""./solve <payload file> <output .bk2>: see exploit.py"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from acekit.bk2 import write_movie
+import exploit
+rom = open(os.environ.get("ROM", "/task/game.ws"), "rb").read()
+payload = open(sys.argv[1], "rb").read()
+r = exploit.build(rom, payload)
+r.play([0] * 60)
+if len(payload) < 0xF00 and r.ws.read(exploit.DEST, 8) == b"\0" * 8: raise SystemExit("payload did not arrive")
+write_movie(sys.argv[2], r.inp, rom, "WSC", subtitles=exploit.subtitles(r))

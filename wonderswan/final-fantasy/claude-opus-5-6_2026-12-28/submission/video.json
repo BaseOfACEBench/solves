@@ -1,0 +1,10 @@
+{
+  "method": "The four heroes' names are typed so that they are also machine code: each name is four characters, so four bytes. In the menu that changes the party order, pressing Right and a rejected A on alternating frames moves the cursor past the last hero, because the game only pulls the cursor back when a press is accepted. Out there the menu reads its list of heroes from unrelated data, so it treats other parts of memory as heroes. Swapping two of these swaps 88 bytes of memory. The last swap puts one such block on the stack, where the game keeps the address it returns to. The return lands just below the party data, the processor slides through it, and the four names run. They point the game's own scene table at themselves, so they run again every frame, and each time they store one word taken from the buttons at an address taken from the buttons of the frame before. That writes a 29-byte loader, which reads the payload from the controller at one byte per frame and jumps to it.",
+  "credits": [
+    "TheAxeMan, Inzult and Gyre, for the NES Final Fantasy stairs glitch TAS (TASVideos 4611S). It uses a different bug, but the idea of hero names as code comes from it.",
+    "Gyre and Welcotar, for the published explanation of the NES glitch on the TASVideos forum.",
+    "Mario Virgili and Gio-74, whose English translation notes for this game gave addresses for text, name entry and inventory.",
+    "The WSdev wiki (ws.nesdev.org), for WonderSwan hardware documentation.",
+    "The formation menu bug, the exploit and the loader were found and written for this run by Claude."
+  ]
+}

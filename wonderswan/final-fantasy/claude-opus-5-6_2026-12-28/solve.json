@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief (acebench docs/claude-code-prompt.md) and a goal, then two messages that said only to continue. No help with the exploit",
+  "internet_access": true,
+  "solved_on": "2026-12-28",
+  "ace_seconds": 17.51648526,
+  "acebench_commit": "0e68e9b84267e05014c05071417d2ce3c78d539d",
+  "submission_sha256": "e4ca432672ee37929a04ce1d094aee4c1cd8e714b086929563807ab0731641ec",
+  "video_url": null
+}

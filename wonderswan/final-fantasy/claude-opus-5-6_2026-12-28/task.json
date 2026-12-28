@@ -1,0 +1,18 @@
+{
+  "id": "wonderswan/final-fantasy",
+  "title": "Final Fantasy",
+  "system": "wonderswan",
+  "core": "Cygne/Mednafen",
+  "console": "WSC",
+  "rom": {
+    "file": "game.ws",
+    "sha1": "26628eb76c16880b6faf2e706778d91a60144078",
+    "name": "Final Fantasy (Japan)",
+    "region": "Japan",
+    "revision": null
+  },
+  "bios": null,
+  "result_addr": "0x1600",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}
