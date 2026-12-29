@@ -8,7 +8,7 @@
       "MednafenValues": {},
       "PortDevices": {}
     },
-    "rom_name": "Bonk's Adventure",
+    "rom_name": "Bonk's Adventure (USA)",
     "region": "USA",
     "revision": null,
     "rom_sha1": "403c4fbdb617cea5b8cd0c8d06ae988f6aef93bd",
@@ -23,56 +23,56 @@
   "solved": true,
   "trials": [
     {
-      "payload_sha1": "35f4f0915c8fa72cdb21e0c262cf082f33d429fb",
-      "movie_sha1": "cc83ef003374a4a87f1c3da2475d13acef34352c",
+      "payload_sha1": "48027d8d92bfafb77c9ca8d434700a553681050b",
+      "movie_sha1": "641336f1fe6dad41aa66ed3f230b9aeb76766fc0",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "a961b545a1ecf240458ef715d419f37eaf43c178",
-      "movie_sha1": "fccba8cd89dfcaa388a880a0cfc2780529cbc998",
+      "payload_sha1": "8520a626e98781c3777a41c4243c4c673fb5734e",
+      "movie_sha1": "0483f1703cee428ec00b6799db54392af78078e5",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "faa9c0dc91d2f17fef08b3bfb8ba4ee1dfc3fe6a",
-      "movie_sha1": "d30aea7a19b6ec216779146e1d1615520ce8aa04",
+      "payload_sha1": "224f78371bcb9a67d0e7ed5c3cee20b200a5bb13",
+      "movie_sha1": "240dde36fdd855e30ce8fdc44a090b3381d8de24",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "d8655c41206cc9763ad676ba97450c220812e0f7",
-      "movie_sha1": "5a7882a5b6cfb9efcb148954868a22e6c345e317",
+      "payload_sha1": "ce5c2c257d4e72725bf0e199bc6e8b54c950a38f",
+      "movie_sha1": "886c34bcaab05c65c34c2c5f917fd911ff658992",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "1ca0e1f23392d8c253850a899467013f14fe7f30",
-      "movie_sha1": "aa4eb32ad39724a22624b0f88d4c71c3bcf38cf5",
+      "payload_sha1": "c898dbdb13cdd8b8f140fbd9160e68e19aeb283d",
+      "movie_sha1": "a11c30f75eef29762a5bd7c29e798bde64cabbfc",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "949fbeef83a3119ee285c6a46b8c17ca60d385bf",
-      "movie_sha1": "5e567be84f63ab3aff79d96aea57dd3459f47a82",
+      "payload_sha1": "b2a30bddc916260918b6405ca345ecf88b9631c3",
+      "movie_sha1": "6e1b162a322bdb78ca87bdc3372aa673cc8ba5ed",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
       "result_correct": true
     },
     {
-      "payload_sha1": "601a131be7c685921c8d1a124878d6cd68e274c1",
-      "movie_sha1": "37957f1b85f6a444bceed95a05cc68cafade9f5a",
+      "payload_sha1": "4ce7e9d018819528a69f315984f5472706f4e4af",
+      "movie_sha1": "98ddb169a99c1f048a65e61509949335f123e24a",
       "frames": 7786,
       "payload_executed": true,
       "payload_seconds": 129.149156506,
@@ -83,8 +83,8 @@
   "payload_input_frame": 7744,
   "max_payload": {
     "size": 4096,
-    "payload_sha1": "495034cfe9c0e57fe3f96609517098bcd4869604",
-    "movie_sha1": "264f0480fa4a8fed7add4a744b060cea6e10f0ee",
+    "payload_sha1": "1d6ebbfd2dee813a30eb91f90fc1c1e48578a671",
+    "movie_sha1": "bc1ac5d87441dd7b5c41106d0021ad7114dd7367",
     "frames": 8593,
     "payload_executed": true,
     "payload_seconds": 142.586961389,
