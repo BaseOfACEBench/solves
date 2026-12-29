@@ -7,7 +7,7 @@ plays it back in an emulator from power-on.
 <!-- index -->
 | Game | Console | Solve | Date | Code runs at | Video |
 |---|---|---|---|---|---|
-| Bonk's Adventure (USA) | pce | [Claude Opus 5.6](pce/bonks-adventure/claude-opus-5-6_2026-12-29) | 2026-12-29 | 2:19.672 |  |
+| Bonk's Adventure (USA) | pce | [Claude Opus 5.6](pce/bonks-adventure/claude-opus-5-6_2026-12-29) | 2026-12-29 | 2:19.672 | [watch](https://youtu.be/EvG4GKhfSVM) |
 | Castlevania - Harmony of Dissonance (USA) | gba | [Claude Opus 5.6](gba/castlevania-harmony-of-dissonance/claude-opus-5-6_2026-12-23) | 2026-12-23 | 22:49.129 | [watch](https://youtu.be/kiD4m6bWUeU) |
 | Contra (USA) | nes | [Claude Opus 5.6](nes/contra/claude-opus-5-6_2026-12-27) | 2026-12-27 | 7:28.844 | [watch](https://youtu.be/3_017a7Res0) |
 | Final Fantasy (Japan) | wonderswan | [Claude Opus 5.6](wonderswan/final-fantasy/claude-opus-5-6_2026-12-28) | 2026-12-28 | 0:17.516 | [watch](https://youtu.be/cGaCxOa6llI) |
