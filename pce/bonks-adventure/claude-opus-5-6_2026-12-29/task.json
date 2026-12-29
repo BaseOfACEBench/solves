@@ -1,0 +1,18 @@
+{
+  "id": "pce/bonks-adventure",
+  "title": "Bonk's Adventure",
+  "system": "pce",
+  "core": "TurboNyma",
+  "console": "TG16",
+  "rom": {
+    "file": "game.pce",
+    "sha1": "403c4fbdb617cea5b8cd0c8d06ae988f6aef93bd",
+    "name": "Bonk's Adventure",
+    "region": "USA",
+    "revision": null
+  },
+  "bios": null,
+  "result_addr": "0x3fe0",
+  "max_frames": 1000000,
+  "solve_timeout": 600
+}

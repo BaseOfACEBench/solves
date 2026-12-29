@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""./solve PAYLOAD OUTPUT.bk2 : Bonk's Adventure (USA), TurboGrafx-16.
+
+prefix.json holds the inputs that don't depend on the payload: power-on -> glitch -> CPU looping in the pad bytes at $204c ->
+stage 2 written to $3d20. Stage 2 then reads five payload bytes per frame, one per pad, to $2800 and jumps there."""
+import base64, json, sys, zlib
+from acekit.bk2 import ACE_START, PAYLOAD_ENTRY, write_movie
+
+HERE = __file__.rsplit("/", 1)[0] if "/" in __file__ else "."
+
+
+def build(payload, extra=(), more_subtitles=()):
+    """The whole movie's inputs and subtitles. `extra` inputs follow the payload."""
+    data = json.loads(zlib.decompress(base64.b85decode(open(HERE + "/prefix.b85").read())))
+    payload += bytes(-len(payload) % 5)
+    # Five bytes a frame. The first five land just under the payload; the last two of them say where it ends.
+    data_in = bytes(3) + (0x2800 + len(payload)).to_bytes(2, "little") + payload
+    entry = [int.from_bytes(data_in[i:i + 5], "little") for i in range(0, len(data_in), 5)]
+    inputs = [m for m, n in data["prefix"] for _ in range(n)] + data["loader"]
+    start = len(inputs)
+    subs = [(f, n, {"ACE_START": ACE_START}.get(t, t)) for f, n, t in data["subtitles"]]
+    subs.append((start, len(entry), PAYLOAD_ENTRY))
+    inputs += entry + [0] * 30 + list(extra)
+    return inputs, subs + [(f + start, n, t) for f, n, t in more_subtitles]
+
+
+if __name__ == "__main__":
+    payload = open(sys.argv[1], "rb").read()
+    rom = open("/task/game.pce", "rb").read()
+    inputs, subtitles = build(payload)
+    write_movie(sys.argv[2], inputs, rom, "TG16", subtitles=subtitles)

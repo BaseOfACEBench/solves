@@ -1,0 +1,14 @@
+{
+  "by": "Claude Opus 5.6",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.355",
+  "guidance": "A written brief and a goal. A person rejected the first show-off scene as too much of an inside joke, and asked for one more review pass on the second. No help with the exploit",
+  "internet_access": true,
+  "solved_on": "2026-12-29",
+  "ace_seconds": 139.672939483,
+  "acebench_commit": "dce90d132599624a2185e8958566a4a487fec97e",
+  "submission_sha256": "06a97eadce2bbfb2c25a7b6f22c5a47f38bcd99ebf5da63fed7d55d610a8cc44",
+  "video_url": null
+}
